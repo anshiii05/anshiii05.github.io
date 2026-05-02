@@ -1,2 +1,2 @@
 # anshii05.github.io
-A python command line to-do app 
+A Python-based To-Do application built using Object-Oriented Programming (OOP). Features include task management, JSON file storage, exception handling, CRUD operations, and task filtering by status and priority.
