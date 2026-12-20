@@ -1,626 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Anshika Agarwal — Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #0d0d0d;
-      --surface: #161616;
-      --card: #1e1e1e;
-      --accent: #e8c97e;
-      --accent2: #c97eb2;
-      --text: #f0ede6;
-      --muted: #888;
-      --border: #2a2a2a;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-    }
-
-    /* NOISE OVERLAY */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.4rem 3rem;
-      background: rgba(13,13,13,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-    }
-
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 3rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      top: -100px; right: -100px;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(232,201,126,0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: pulse 6s ease-in-out infinite;
-    }
-
-    .hero-bg2 {
-      position: absolute;
-      bottom: -50px; left: -50px;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(201,126,178,0.07) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: pulse 8s ease-in-out infinite reverse;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.1); opacity: 0.7; }
-    }
-
-    .hero-content { position: relative; z-index: 1; max-width: 750px; }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(232,201,126,0.3);
-      padding: 0.35rem 1rem;
-      border-radius: 2rem;
-      margin-bottom: 2rem;
-      animation: fadeUp 0.8s ease both;
-    }
-
-    .hero-name {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 900;
-      line-height: 1.05;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.8s 0.15s ease both;
-    }
-
-    .hero-name span { color: var(--accent); }
-
-    .hero-bio {
-      font-size: 1.1rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 520px;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 0.8s 0.3s ease both;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.45s ease both;
-    }
-
-    .btn {
-      padding: 0.8rem 2rem;
-      border-radius: 0.4rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s;
-      letter-spacing: 0.05em;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0d0d0d;
-      border: none;
-    }
-    .btn-primary:hover { background: #f5d98a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,201,126,0.3); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* SECTIONS */
-    section { padding: 6rem 3rem; position: relative; z-index: 1; }
-
-    .section-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      margin-bottom: 3rem;
-      line-height: 1.2;
-    }
-
-    .section-divider {
-      width: 48px; height: 2px;
-      background: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-
-    /* SKILLS */
-    .skills-section { background: var(--surface); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 1rem;
-      max-width: 900px;
-    }
-
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1.4rem 1.2rem;
-      text-align: center;
-      transition: all 0.3s;
-      cursor: default;
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-    }
-
-    .skill-icon { font-size: 2rem; margin-bottom: 0.6rem; }
-    .skill-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
-    .skill-level { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
-
-    /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-      max-width: 1100px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 2rem;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-
-    .project-card:hover::before { transform: scaleX(1); }
-    .project-card:hover {
-      border-color: #333;
-      transform: translateY(-4px);
-      box-shadow: 0 20px 48px rgba(0,0,0,0.5);
-    }
-
-    .project-emoji { font-size: 2.2rem; margin-bottom: 1rem; }
-
-    .project-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-      color: var(--text);
-    }
-
-    .project-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-
-    .tag {
-      font-size: 0.72rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: 2rem;
-      background: rgba(232,201,126,0.1);
-      color: var(--accent);
-      border: 1px solid rgba(232,201,126,0.2);
-      letter-spacing: 0.05em;
-    }
-
-    .project-link {
-      font-size: 0.82rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: gap 0.3s;
-    }
-    .project-link:hover { gap: 0.7rem; }
-
-    /* ABOUT */
-    .about-section { background: var(--surface); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      max-width: 1000px;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 1rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-
-    .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; }
-
-    /* CONTACT */
-    .contact-inner {
-      max-width: 600px;
-      text-align: center;
-      margin: 0 auto;
-    }
-
-    .contact-inner .section-label,
-    .contact-inner .section-title { text-align: center; }
-
-    .contact-inner .section-divider { margin: 0 auto 1.5rem; }
-
-    .contact-inner p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-      font-size: 1rem;
-    }
-
-    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
-      transition: all 0.3s;
-    }
-    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-    }
-
-    footer span { color: var(--accent); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { display: none; }
-      .hero { padding: 7rem 1.5rem 3rem; }
-      section { padding: 4rem 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshika Agarwal | Aspiring Data Analyst</title>
+<meta name="description" content="Portfolio of Anshika Agarwal, an Actuarial Science student in Pune interested in data analytics, insurance analytics and risk analysis. Projects built with Python, Pandas and SQL.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anshika Agarwal | Aspiring Data Analyst">
+<meta property="og:description" content="Actuarial Science student building data analytics projects with Python, Pandas and SQL.">
+<meta property="og:url" content="https://anshiii05.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0d'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23e8c97e' font-family='serif'%3EAA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--sf:#161616;--card:#1e1e1e;--ac:#e8c97e;--ac2:#c97eb2;--tx:#f0ede6;--mu:#9a9a9a;--bd:#2a2a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--tx);font:300 1rem/1.75 'DM Sans',sans-serif;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--ac);color:#0d0d0d;padding:.5rem 1rem;z-index:200}
+nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(13,13,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.logo{font:700 1.3rem 'Playfair Display',serif;color:var(--ac);text-decoration:none}
+.links{display:flex;gap:1.5rem;list-style:none}
+.links a{color:var(--mu);text-decoration:none;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;transition:color .3s}
+.links a:hover{color:var(--ac)}
+.menu{display:none;background:none;border:1px solid var(--bd);color:var(--tx);padding:.4rem .9rem;border-radius:.4rem;font:inherit;cursor:pointer}
+section{padding:5.5rem 3rem}.alt{background:var(--sf)}
+.wrap{max-width:1050px;margin:0 auto}
+h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.2 'Playfair Display',serif;margin-bottom:.8rem}
+.rule{width:48px;height:2px;background:var(--ac);margin-bottom:2rem}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:8rem}
+.tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ac);border:1px solid rgba(232,201,126,.3);padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.8rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+h1{font:900 clamp(3rem,8vw,5.5rem)/1.05 'Playfair Display',serif;margin-bottom:1rem}
+h1 span{color:var(--ac)}
+.role{font-size:1.15rem;color:var(--ac2);margin-bottom:1.2rem;font-weight:400}
+.intro{color:var(--mu);max-width:600px;margin-bottom:2.2rem;font-size:1.05rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{padding:.75rem 1.6rem;border-radius:.4rem;font-size:.9rem;font-weight:500;text-decoration:none;border:1px solid var(--bd);color:var(--tx);transition:all .3s;display:inline-block}
+.btn:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-2px)}
+.btn.p{background:var(--ac);color:#0d0d0d;border-color:var(--ac)}
+.btn.p:hover{background:#f5d98a;color:#0d0d0d}
+.grid{display:grid;gap:1.5rem}
+.two{grid-template-columns:1.4fr 1fr;gap:3rem;align-items:start}
+.about p{color:var(--mu);margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:.9rem;padding:1.6rem;transition:border-color .3s}
+.card:hover{border-color:#3a3a3a}
+.facts dt{font-size:.75rem;color:var(--ac);letter-spacing:.1em;text-transform:uppercase}
+.facts dd{margin-bottom:1rem}.facts dd:last-child{margin:0}
+.skills{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+h3{font:700 1.15rem/1.3 'Playfair Display',serif;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-size:.78rem;padding:.25rem .75rem;border-radius:2rem;background:rgba(232,201,126,.08);color:var(--ac);border:1px solid rgba(232,201,126,.2)}
+.chip.soft{background:rgba(201,126,178,.08);color:var(--ac2);border-color:rgba(201,126,178,.25)}
+.learn{margin-top:1.5rem}.learn p{color:var(--mu);font-size:.9rem;margin-bottom:.8rem}
+.projects{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.proj{display:flex;flex-direction:column;gap:.9rem}
+.status{align-self:flex-start;font-size:.72rem;padding:.2rem .7rem;border-radius:2rem;border:1px solid var(--bd);color:var(--mu)}
+.status.wip{color:var(--ac2);border-color:rgba(201,126,178,.4)}
+.proj p{color:var(--mu);font-size:.92rem}
+.proj b{color:var(--tx);font-weight:500}
+.proj .btn{align-self:flex-start;margin-top:auto;font-size:.82rem;padding:.55rem 1.2rem}
+.item h3{margin-bottom:.2rem}.item .meta{color:var(--ac);font-size:.85rem;margin-bottom:.8rem}
+.item p{color:var(--mu);font-size:.95rem;margin-bottom:.8rem}
+.center{text-align:center;max-width:620px;margin:0 auto}.center .rule{margin:0 auto 2rem}
+.center p{color:var(--mu);margin-bottom:2rem}.center .btns{justify-content:center}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--bd);color:var(--mu);font-size:.8rem}
+#top{position:fixed;right:1.5rem;bottom:1.5rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--ac);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#top.show{opacity:1;pointer-events:auto}
+@media(max-width:820px){
+nav{padding:1rem 1.5rem}.menu{display:block}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--bd)}
+.links.open{display:flex}.links a{display:block;padding:.9rem 1.5rem}
+section{padding:4rem 1.5rem}.hero{padding-top:7rem}.two{grid-template-columns:1fr;gap:2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
+<nav aria-label="Main">
+  <a class="logo" href="#home">AA</a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li><li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">AA</div>
-    <ul class="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <p class="tag"><span class="dot"></span>Open to internship opportunities</p>
+  <h1>Anshika <span>Agarwal</span></h1>
+  <p class="role">Aspiring Data Analyst | Actuarial Science Student</p>
+  <p class="intro">I am an Actuarial Science undergraduate who enjoys turning raw data into clear insights. I use Python, SQL, Pandas and statistical analysis to explore datasets, find patterns and answer analytical questions, with a particular interest in insurance analytics and risk analysis.</p>
+  <div class="btns">
+    <a class="btn p" href="#projects">View Projects</a>
+    <a class="btn" href="#resume">Resume</a>
+    <a class="btn" href="https://github.com/anshiii05" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/anshika-agarwal-b54329381/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</div></section>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="hero-bg2"></div>
-    <div class="hero-content">
-      <div class="hero-tag">✦ Open to Internships</div>
-      <h1 class="hero-name">Anshika<br><span>Agarwal</span></h1>
-      <p class="hero-bio">
-        Aspiring Python developer with a passion for building practical, real-world applications. 
-        Currently learning the fundamentals of software development — one project at a time.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
-      </div>
+<section class="alt about" id="about"><div class="wrap">
+  <h2>About Me</h2><div class="rule"></div>
+  <div class="grid two">
+    <div>
+      <p>I am a second-year B.Sc. Actuarial Science student at Sri Balaji University, Pune. My degree has given me a grounding in statistics and risk, and I am building on it by learning to work with real datasets in Python and SQL.</p>
+      <p>I am interested in insurance and risk analytics: understanding how claims behave, how exposure is measured and how data supports pricing and decisions. I am currently strengthening my analytical, programming, statistical and database skills through projects.</p>
+      <p>I am looking for Data Analyst, Business Analyst and Data Science internships where I can learn from real problems and contribute.</p>
     </div>
-  </section>
+    <dl class="card facts">
+      <dt>Degree</dt><dd>B.Sc. Actuarial Science</dd>
+      <dt>University</dt><dd>Sri Balaji University, Pune</dd>
+      <dt>Expected graduation</dt><dd>2028</dd>
+      <dt>Interests</dt><dd>Data analytics, insurance analytics, risk analysis</dd>
+    </dl>
+  </div>
+</div></section>
 
-  <!-- SKILLS -->
-  <section class="skills-section" id="skills">
-    <div class="section-label">What I Know</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title">Skills & Tools</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon">🐍</div>
-        <div class="skill-name">Python Programming</div>
-        <div class="skill-level">Basics</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🧩</div>
-        <div class="skill-name">Object-Oriented Programming</div>
-        <div class="skill-level">OOP</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">💾</div>
-        <div class="skill-name">File Handling & JSON</div>
-        <div class="skill-level">Data Storage</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🔄</div>
-        <div class="skill-name">CRUD Development</div>
-        <div class="skill-level">Application Dev</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">💻</div>
-        <div class="skill-name">CLI Development</div>
-        <div class="skill-level">Command Line</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">⚠️</div>
-        <div class="skill-name">Exception Handling</div>
-        <div class="skill-level">Python</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🗄️</div>
-        <div class="skill-name">Data Persistence</div>
-        <div class="skill-level">Storage Design</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🏗️</div>
-        <div class="skill-name">Software Design</div>
-        <div class="skill-level">Architecture</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🧠</div>
-        <div class="skill-name">Problem Solving</div>
-        <div class="skill-level">Logical Thinking</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <div class="skill-name">HTML</div>
-        <div class="skill-level">Beginner</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🎨</div>
-        <div class="skill-name">CSS</div>
-        <div class="skill-level">Beginner</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🔧</div>
-        <div class="skill-name">VS Code</div>
-        <div class="skill-level">Tool</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-icon">🐙</div>
-        <div class="skill-name">GitHub</div>
-        <div class="skill-level">Learning</div>
-      </div>
+<section id="skills"><div class="wrap">
+  <h2>Technical Skills</h2><div class="rule"></div>
+  <div class="grid skills">
+    <div class="card"><h3>Programming and Analysis</h3><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div></div>
+    <div class="card"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Joins</span><span class="chip">Subqueries</span><span class="chip">Aggregations</span></div></div>
+    <div class="card"><h3>Statistics and Analytics</h3><div class="chips"><span class="chip">Descriptive statistics</span><span class="chip">Exploratory data analysis</span><span class="chip">Data cleaning</span><span class="chip">Data auditing</span></div></div>
+    <div class="card"><h3>Tools</h3><div class="chips"><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Jupyter Notebook</span><span class="chip">MySQL Workbench</span></div></div>
+  </div>
+  <div class="card learn">
+    <h3>Currently Learning</h3>
+    <p>Practising these now. I do not list them above because I am not yet confident enough to call them skills.</p>
+    <div class="chips"><span class="chip soft">Advanced SQL</span><span class="chip soft">Python and Pandas</span><span class="chip soft">Insurance analytics</span><span class="chip soft">Statistical analysis</span></div>
+    <p style="margin:1rem 0 .8rem">Next on my list: <span class="chip soft">Power BI</span> <span class="chip soft">Generalized Linear Models</span></p>
+  </div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+  <h2>Projects</h2><div class="rule"></div>
+  <div class="grid projects">
+    <article class="card proj">
+      <span class="status wip">In progress</span>
+      <h3>Insurance Claims Risk and Loss-Ratio Analytics</h3>
+      <p>Analysis of French motor insurance data (freMTPL2). So far I have loaded the claim frequency data (678,013 policies) and completed an initial data quality audit.</p>
+      <p><b>Audit findings:</b> no missing values or duplicate rows; 95.0% of policies had no claim; 1,224 policies with exposure above one year and vehicle ages of 99 and 100 flagged for investigation.</p>
+      <p><b>Planned:</b> data cleaning, SQL analysis, claim frequency and loss-ratio analysis, visualizations.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Jupyter</span></div>
+      <a class="btn" href="https://github.com/anshiii05/insurance-claims-risk-platform" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </article>
+    <article class="card proj">
+      <span class="status">Completed</span>
+      <h3>Titanic Exploratory Data Analysis</h3>
+      <p>Exploratory analysis of survival rates among 891 Titanic passengers by class, sex and age group, including data cleaning, feature engineering and eight charts.</p>
+      <p><b>Findings:</b> survival was 63.0% in first class versus 24.2% in third class, and 74.2% for women versus 18.9% for men.</p>
+      <p><b>Limitations:</b> missing ages were filled with the median, and the analysis is descriptive only.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+      <a class="btn" href="https://github.com/anshiii05/titanic-eda" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </article>
+    <article class="card proj">
+      <span class="status">Completed</span>
+      <h3>OOP To-Do App</h3>
+      <p>A command-line task manager built with object-oriented Python. Add, edit, complete and delete tasks, filter pending and high-priority tasks, and save everything to a JSON file.</p>
+      <p><b>Concepts:</b> classes and objects, CRUD operations, file handling and exception handling for invalid input.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">JSON</span><span class="chip">CLI</span></div>
+      <a class="btn" href="https://github.com/anshiii05/oop-todo-app" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2><div class="rule"></div>
+  <div class="card item"><h3>B.Sc. Actuarial Science</h3><p class="meta">Sri Balaji University, Pune | Expected graduation 2028</p><p>Currently in the second year.</p></div>
+</div></section>
+
+<section class="alt" id="experience"><div class="wrap">
+  <h2>Experience</h2><div class="rule"></div>
+  <div class="card item">
+    <h3>Data Science Virtual Intern</h3><p class="meta">YuvaIntern (NSDC) | Six-week virtual internship</p>
+    <p>Project: Statistical Analysis of Public Grievances in Digital Government Services.</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+  </div>
+</div></section>
+
+<section id="resume">
+  <div class="wrap center">
+    <h2>Resume</h2>
+    <div class="rule"></div>
+    <p>Explore my academic background, technical skills, internship experience and projects.</p>
+
+    <div class="btns">
+      <a class="btn p"
+         href="Anshika_Agarwal_Resume.pdf"
+         target="_blank"
+         rel="noopener noreferrer">
+        View Resume (PDF)
+      </a>
+
+      <a class="btn"
+         href="Anshika_Agarwal_Resume.pdf"
+         download>
+        Download Resume
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-label">What I've Built</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title">Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-emoji">✅</div>
-        <div class="project-title">To-Do List App</div>
-        <p class="project-desc">
-          A Python-based To-Do application built using Object-Oriented Programming (OOP). 
-          Features include task management, JSON file storage, exception handling, CRUD 
-          operations, and task filtering by status and priority.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">OOP</span>
-          <span class="tag">JSON Storage</span>
-          <span class="tag">CRUD</span>
-          <span class="tag">CLI</span>
-          <span class="tag">Exception Handling</span>
-        </div>
-        <a href="https://github.com/anshiii05/anshiii05.github.io/blob/main/to-do.advance.py" class="project-link" target="_blank">View on GitHub →</a>
-      </div>
+<section class="alt" id="contact"><div class="wrap center">
+  <h2>Contact</h2><div class="rule"></div>
+  <p>I am open to Data Analyst, Business Analyst and Data Science internship opportunities. Feel free to get in touch.</p>
+  <div class="btns">
+  <a class="btn" href="tel:+918171724161" target="_blank" rel="noopener noreferrer">
+    📞Phone
+  </a>
 
-      <div class="project-card">
-        <div class="project-emoji">🚀</div>
-        <div class="project-title">More Coming Soon</div>
-        <p class="project-desc">
-          I'm currently learning and building new projects every week. 
-          Stay tuned for upcoming projects in Python, web development, and more!
-        </p>
-        <div class="project-tags">
-          <span class="tag">In Progress</span>
-          <span class="tag">Python</span>
-          <span class="tag">Web</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <a class="btn p" href="mailto:anshikaagarw1316@gmail.com " target="_blank" rel="noopener noreferrer">
+    ✉️Email
+  </a>
 
-  <!-- ABOUT -->
-  <section class="about-section" id="about">
-    <div class="about-grid">
-      <div class="about-text">
-        <div class="section-label">Who I Am</div>
-        <div class="section-divider"></div>
-        <h2 class="section-title">About Me</h2>
-        <p>
-          Hi! I'm Anshika Agarwal, an aspiring software developer who recently started 
-          my programming journey with Python. I enjoy turning ideas into working applications 
-          and learning something new with every project I build.
-        </p>
-        <p>
-          I'm currently focused on strengthening my Python fundamentals, exploring web 
-          development, and building projects that solve real problems. I'm actively 
-          looking for internship opportunities where I can grow and contribute.
-        </p>
-        <a href="#contact" class="btn btn-primary" style="margin-top:1rem; display:inline-block;">Let's Connect</a>
-      </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-number">1+</div>
-          <div class="stat-label">Projects Built</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">∞</div>
-          <div class="stat-label">Curiosity</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Dedication</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">0</div>
-          <div class="stat-label">Days Without Coding</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <a class="btn" href="https://github.com/anshiii05" target="_blank" rel="noopener noreferrer">
+    💻GitHub
+  </a>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner">
-      <div class="section-label">Get In Touch</div>
-      <div class="section-divider"></div>
-      <h2 class="section-title">Contact Me</h2>
-      <p>
-        I'm open to internship opportunities, collaborations, or just a friendly chat 
-        about tech and coding. Feel free to reach out!
-      </p>
-      <div class="contact-links">
-        <a href="mailto:anshika@email.com" class="contact-link">📧 Email Me</a>
-        <a href="https://github.com" class="contact-link" target="_blank">🐙 GitHub</a>
-        <a href="https://linkedin.com" class="contact-link" target="_blank">💼 LinkedIn</a>
-      </div>
-    </div>
-  </section>
+  <a class="btn" href="https://www.linkedin.com/in/anshika-agarwal-b54329381/" target="_blank" rel="noopener noreferrer">
+    🔗LinkedIn
+  </a>
+</div>
+  </div>
+</div></section>
+</main>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>Designed & Built by <span>Anshika Agarwal</span> · 2025</p>
-  </footer>
+<footer><p>&copy; 2026 Anshika Agarwal</p></footer>
+<button id="top" aria-label="Back to top">&uarr;</button>
 
+<script>
+const menu=document.querySelector('.menu'),links=document.getElementById('links'),top_=document.getElementById('top');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+addEventListener('scroll',()=>top_.classList.toggle('show',scrollY>600),{passive:true});
+top_.addEventListener('click',()=>scrollTo({top:0}));
+</script>
 </body>
 </html>
