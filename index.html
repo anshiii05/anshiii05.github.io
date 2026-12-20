@@ -73,6 +73,22 @@ nav{padding:1rem 1.5rem}.menu{display:block}
 .links.open{display:flex}.links a{display:block;padding:.9rem 1.5rem}
 section{padding:4rem 1.5rem}.hero{padding-top:7rem}.two{grid-template-columns:1fr;gap:2rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Contact buttons - 2 rows and 2 columns */
+#contact .btns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 420px;
+    margin: 25px auto 0;
+}
+
+#contact .btns .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 14px 20px;
+    box-sizing: border-box;
+}
 </style>
 </head>
 <body>
@@ -208,11 +224,12 @@ section{padding:4rem 1.5rem}.hero{padding-top:7rem}.two{grid-template-columns:1f
   <h2>Contact</h2><div class="rule"></div>
   <p>I am open to Data Analyst, Business Analyst and Data Science internship opportunities. Feel free to get in touch.</p>
   <div class="btns">
-  <a class="btn" href="tel:+918171724161" target="_blank" rel="noopener noreferrer">
+  <a class="btn" href="tel:+918171724161">
     📞Phone
   </a>
 
-  <a class="btn p" href="mailto:anshikaagarw1316@gmail.com " target="_blank" rel="noopener noreferrer">
+  <a class="btn p" 
+  href="mailto:anshikaagarw1316@gmail.com " target="_blank" rel="noopener noreferrer">
     ✉️Email
   </a>
 
